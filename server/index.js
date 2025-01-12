@@ -91,5 +91,33 @@ app.post("/login", async (req, res) => {
   }
 });
 
+app.post("/add_tweet", auth, async (req, res) => {
+  const id = req.user._id;
+  const { tweetText } = req.body;
+  try {
+    if (tweetText.length > 0) {
+      const user = await User.findByIdAndUpdate(
+        id,
+        {
+          $push: { tweets: { text: tweetText } },
+        },
+        { new: true }
+      );
+      return res.status(201).json(user);
+    }
+  } catch (e) {
+    return res.send(e);
+  }
+});
+app.post("/manage_tweets", auth, async (req, res) => {
+  const id = req.user._id;
+  try {
+    const user = await User.findOne({ _id: id });
+    return res.status(200).json(user);
+  } catch (e) {
+    return res.send(e);
+  }
+});
+
 const port = process.env.PORT || 5000;
 app.listen(port, () => console.log("server is running at port " + port));
