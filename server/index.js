@@ -1,4 +1,4 @@
-﻿require("dotenv").config();
+require("dotenv").config();
 const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
@@ -113,6 +113,40 @@ app.post("/manage_tweets", auth, async (req, res) => {
   const id = req.user._id;
   try {
     const user = await User.findOne({ _id: id });
+    return res.status(200).json(user);
+  } catch (e) {
+    return res.send(e);
+  }
+});
+
+app.delete("/manage_tweets/delete/:tweetId", auth, async (req, res) => {
+  const id = req.user._id;
+  const { tweetId } = req.params;
+
+  try {
+    const user = await User.findById(id);
+    if (!user) return res.status(400).send("Cannot find the user");
+    const tweet = user.tweets.id(tweetId);
+    if (tweet) {
+      console.log(tweet);
+      user.tweets.remove(tweet);
+      await user.save();
+      console.log(user);
+      return res.status(200).json(user);
+    }
+  } catch (e) {
+    return res.send(e);
+  }
+});
+app.patch("/manage_tweets/update/:tweetId", auth, async (req, res) => {
+  console.log("GOT A REQUEST");
+  const id = req.user._id;
+  const { tweetId } = req.params;
+  try {
+    const user = await User.findById(id);
+    const tweet = user.tweets.find((tweet) => (tweet._id = tweetId));
+    tweet.text = req.body.tweetText;
+    await user.save();
     return res.status(200).json(user);
   } catch (e) {
     return res.send(e);
