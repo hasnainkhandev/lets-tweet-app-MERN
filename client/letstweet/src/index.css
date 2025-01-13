@@ -14,6 +14,13 @@ body {
 main {
   flex: 1;
 }
+.jumbotron {
+  width: 50%;
+  padding: 1rem;
+  margin: 1rem auto;
+  text-align: center;
+  background-color: rgb(225, 225, 252);
+}
 /* navbar */
 .navbar-container {
   width: 100%;
@@ -41,6 +48,26 @@ main {
 }
 .link-style:hover {
   text-decoration: underline;
+}
+/* tweets */
+.tweets-container {
+  width: 90%;
+  height: auto;
+  margin: 1rem auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.tweet-card {
+  width: 30%;
+  padding: 1rem;
+  box-shadow: 0 0 20px 4px rgba(0, 0, 0, 0.1);
+  margin: 1rem 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
 }
 
 /* form */

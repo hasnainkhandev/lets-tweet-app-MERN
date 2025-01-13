@@ -1,15 +1,29 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import axios from "axios";
 import "./index.css";
 import { ToastContainer } from "react-toastify";
 import Navbar from "./components/Navbar";
+import TweetCard from "./components/TweetCard";
 import Footer from "./components/Footer";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
+const capitalize = (str) => str.charAt(0).toUpperCase() + str.slice(1);
+
 function App() {
   const [users, setUsers] = useState([]);
   const [loggedin, setLoggedIn] = useState(false);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const res = await axios.get("http://localhost:5000");
+      const data = await res.data;
+      setUsers(data);
+    };
+
+    fetchData();
+  }, [users]);
 
   return (
     <Router>
@@ -20,9 +34,27 @@ function App() {
           <Route
             path="/"
             element={
-              <div className="tweets-container">
-                <h2>Explore tweets on LetsTweet</h2>
-              </div>
+              <>
+                <div className="tweets-container">
+                  <h2>
+                    {loggedin &&
+                      Welcome , }
+                    Explore tweets on LetsTweet
+                  </h2>
+                  {users.length === 0 ? (
+                    <h3 className="jumbotron">No tweets so far</h3>
+                  ) : (
+                    users.map((user) => (
+                      <TweetCard
+                        key={user._id}
+                        user={user}
+                        showUpdateDeleteBtns={false}
+                        setUsers={setUsers}
+                      />
+                    ))
+                  )}
+                </div>
+              </>
             }
           />
           <Route path="/register" element={<Register setUsers={setUsers} />} />
