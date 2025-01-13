@@ -3,9 +3,12 @@ import "./index.css";
 import { ToastContainer } from "react-toastify";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import Register from "./pages/Register";
+import Login from "./pages/Login";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 
 function App() {
+  const [users, setUsers] = useState([]);
   const [loggedin, setLoggedIn] = useState(false);
 
   return (
@@ -22,6 +25,8 @@ function App() {
               </div>
             }
           />
+          <Route path="/register" element={<Register setUsers={setUsers} />} />
+          <Route path="/login" element={<Login setLoggedIn={setLoggedIn} />} />
         </Routes>
       </main>
       <Footer />

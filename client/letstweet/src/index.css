@@ -42,6 +42,56 @@ main {
 .link-style:hover {
   text-decoration: underline;
 }
+
+/* form */
+form {
+  width: fit-content;
+  box-shadow: 0 0 20px 4px rgba(0, 0, 0, 0.1);
+  border-radius: 5px;
+  margin: 5rem auto;
+  padding: 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+}
+form .label-input {
+  width: fit-content;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  margin: 0.5rem 0;
+}
+form .label-input label {
+  margin: 0.5rem 0;
+}
+form .label-input input,
+textarea {
+  width: fit-content;
+  padding: 0.5rem 2rem 0.5rem 0.5rem;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  outline: none;
+  font-size: 1rem !important;
+  border-radius: 5px;
+}
+
+form button {
+  margin-top: 1rem;
+  background-color: blue;
+  border: 1px solid blue;
+  border: 1px solid blue;
+  padding: 0.5rem 4rem;
+  font-size: 1rem;
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 5px;
+}
+form button:hover {
+  background-color: rgb(4, 4, 224);
+}
 /* footer */
 .footer {
   width: 100%;
