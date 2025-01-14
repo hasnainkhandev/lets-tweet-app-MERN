@@ -5,9 +5,15 @@ import { ToastContainer } from "react-toastify";
 import Navbar from "./components/Navbar";
 import TweetCard from "./components/TweetCard";
 import Footer from "./components/Footer";
+import AddTweet from "./pages/AddTweet";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
 
 const capitalize = (str) => str.charAt(0).toUpperCase() + str.slice(1);
 
@@ -59,6 +65,16 @@ function App() {
           />
           <Route path="/register" element={<Register setUsers={setUsers} />} />
           <Route path="/login" element={<Login setLoggedIn={setLoggedIn} />} />
+          <Route
+            path="/add_tweet"
+            element={
+              loggedin ? (
+                <AddTweet setUsers={setUsers} />
+              ) : (
+                <Navigate to="/login" />
+              )
+            }
+          />
         </Routes>
       </main>
       <Footer />
