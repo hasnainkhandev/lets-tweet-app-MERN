@@ -8,6 +8,7 @@ import Footer from "./components/Footer";
 import AddTweet from "./pages/AddTweet";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
+import ManageTweets from "./pages/ManageTweets";
 import {
   BrowserRouter as Router,
   Routes,
@@ -70,6 +71,16 @@ function App() {
             element={
               loggedin ? (
                 <AddTweet setUsers={setUsers} />
+              ) : (
+                <Navigate to="/login" />
+              )
+            }
+          />
+          <Route
+            path="/manage_tweets"
+            element={
+              loggedin ? (
+                <ManageTweets setUsers={setUsers} />
               ) : (
                 <Navigate to="/login" />
               )
