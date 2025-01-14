@@ -5,6 +5,7 @@ import { ToastContainer } from "react-toastify";
 import Navbar from "./components/Navbar";
 import TweetCard from "./components/TweetCard";
 import Footer from "./components/Footer";
+import UpdateTweet from "./components/UpdateTweet";
 import AddTweet from "./pages/AddTweet";
 import Register from "./pages/Register";
 import Login from "./pages/Login";
@@ -45,7 +46,9 @@ function App() {
                 <div className="tweets-container">
                   <h2>
                     {loggedin &&
-                      Welcome , }
+                      `Welcome ${capitalize(
+                        localStorage.getItem("username")
+                      )}, `}
                     Explore tweets on LetsTweet
                   </h2>
                   {users.length === 0 ? (
@@ -81,6 +84,16 @@ function App() {
             element={
               loggedin ? (
                 <ManageTweets setUsers={setUsers} />
+              ) : (
+                <Navigate to="/login" />
+              )
+            }
+          />
+          <Route
+            path="/manage_tweets/update/:tweetId"
+            element={
+              loggedin ? (
+                <UpdateTweet users={users} setUsers={setUsers} />
               ) : (
                 <Navigate to="/login" />
               )
