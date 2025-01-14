@@ -69,6 +69,31 @@ main {
   justify-content: flex-start;
   align-items: flex-start;
 }
+.tweet-card .update-delete-btns {
+  width: fit-content;
+  margin: 1rem 0;
+  display: flex;
+}
+
+.tweet-card .update-delete-btns button {
+  margin-right: 1rem;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+  border-radius: 5px;
+}
+.tweet-card .update-delete-btns button:nth-child(1) {
+  background-color: rgb(18, 199, 18);
+  border: 1px solid rgb(40, 235, 40);
+  border: 1px solid rgb(40, 235, 40);
+}
+.tweet-card .update-delete-btns button:nth-child(2) {
+  background-color: rgb(235, 40, 40);
+  border: 1px solid rgb(235, 40, 40);
+  border: 1px solid rgb(235, 40, 40);
+}
 
 /* form */
 form {
